@@ -531,7 +531,11 @@ def imprimir_planilla_entrega(request, planilla_id):
 
     context = {
         "planilla": planilla,
-        "detalles": planilla.detalles.all(),
+        "detalles": planilla.detalles.all().order_by(
+            "orden__preingreso__paciente__apellido",
+            "orden__preingreso__paciente__nombre",
+            "orden__id",
+        ),
         "fecha_impresion": timezone.now(),
     }
 
