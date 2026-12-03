@@ -740,7 +740,6 @@ def confeccionar_planilla_entrega(request):
                     estado="autorizada",
                     esta_entregada=False,
                     ya_en_planilla=False,
-                    preingreso__episodio__isnull=False,
                 )
                 .order_by(
                     "preingreso__paciente__apellido",
